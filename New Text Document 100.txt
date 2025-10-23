@@ -1,0 +1,159 @@
+https://www.ausexamresults.in/apssb-vocational-instructor-previous-papers/
+ 
+
+
+
+https://www.programiz.com/java-programming/examples
+Java Examples | Programiz
+This page contains examples of basic concepts of Python programming like loops, functions, native datatypes and so on.
+ 
+
+
+1. Popular Automation Testing Tools (Non-AI / Traditional)
+Tool	Primary Use	Technology	Best For
+Selenium	Web automation	Java, Python, C#, etc.	Cross-browser UI testing
+Playwright	Web automation	Java, Python, JS, C#	Fast, reliable, modern browser automation
+Cypress	Web automation	JavaScript	Frontend UI testing, API testing
+Appium	Mobile automation	Java, Python, JS, etc.	Android & iOS automation
+Postman	API testing	JavaScript (test scripts)	Functional & regression API testing
+JMeter	Performance testing	Java-based	Load, stress & performance testing
+TestNG	Test framework	Java	Test execution, reporting, parallel execution
+Cucumber (BDD)	Behavior Driven Testing	Java, JS, etc.	Business-readable test scenarios
+Tosca	Scriptless automation	GUI-based	Enterprise end-to-end automation
+Ranorex	Desktop & mobile testing	C#, VB.NET	GUI automation
+Katalon Studio	Web, mobile, API automation	Groovy/Java	Easy automation with less coding
+2. AI-based Automation Testing Tools
+AI tools help in self-healing scripts, visual testing, and reducing maintenance.
+AI Tool	Key AI Features	Use Case
+TestRigor	Natural language test writing	No coding needed; write tests in plain English
+Functionize	AI-powered self-healing scripts	Web, mobile, API testing
+Mabl	Intelligent test suggestions, self-healing	Web automation
+Applitools Eyes	AI visual testing	Detect UI changes using computer vision
+Testim.io	AI-driven locator strategies	Web, mobile testing
+Virtuoso	NLP (Natural Language Processing) based	End-to-end automation
+ReTest	AI regression testing	Detects unexpected UI changes
+Katalon with AI	AI-based object detection	Cross-platform automation
+Sauce Labs Visual	AI visual regression	UI layout verification
+Perfecto Scriptless AI	Self-healing mobile/web automation	Cross-browser and mobile testing
+3. Where AI Helps in Automation Testing
+Self-Healing Locators → When UI changes, AI updates locators automatically.
+Test Case Generation → AI can suggest missing test cases.
+Visual Testing → AI compares UI layouts and detects pixel-level differences.
+Natural Language Processing (NLP) → Write tests in plain English (e.g., TestRigor).
+Predictive Analytics → Identifies risky areas for regression testing.
+Automated Maintenance → Reduces script-breaking issues
+
+
+
+
+
+
+captha model 
+
+public class captcha {
+ 
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		WebDriver driver = new ChromeDriver();
+		 List<WebElement> captchaChars = driver.findElements(By.cssSelector(".captcha-display span"));
+		 StringBuilder captchaText = new StringBuilder();
+		 for (WebElement charElement : captchaChars) {
+	            captchaText.append(charElement.getText());
+	        }
+		 System.out.println("Extracted CAPTCHA Text: " + captchaText.toString());
+		 WebElement captchaInputField = driver.findElement(By.id("captcha"));
+		 captchaInputField.sendKeys(captchaText.toString());
+	}
+ 
+}
+
+
+
+
+
+
+
+
+dropdown dynamic keys
+WebElement st1 = dr.findElement(By.linkText("Sign In"));Actions act= new Actions(dr);act.moveToElement(st1).keyDown(Keys.CONTROL).click().keyUp(Keys.CONTROL).build().perform();}
+ 
+WebDriver driver = new ChromeDriver();// Identify the first input box with xpath locatorWebElement e = driver.findElement(By.xpath("<value of xpath>"));// enter some texte.sendKeys("Selenium");// Identify the second input box with xpath locatorWebElement s = driver.findElement(By.xpath("<value of xpath>"));// Actions class methods to select textActions a = new Actions(driver);a.keyDown(Keys.COMMAND);a.sendKeys("a");a.keyUp(Keys.COMMAND);a.build().perform();// Actions class methods to copy texta.keyDown(Keys.COMMAND);a.sendKeys("c");a.keyUp(Keys.COMMAND);a.build().perform();// Action class methods to tab and reach to  the next input boxa.sendKeys(Keys.TAB);a.build().perform();// Actions class methods to paste texta.keyDown(Keys.COMMAND);a.sendKeys("v");a.keyUp(Keys.COMMAND);a.build().perform();
+ 
+
+
+
+driver.findElement(By.xpath("(//*[@type='text'])[1]")).sendKeys("Testing");
+		 Thread.sleep(2000);
+		 driver.findElement(By.xpath("(//*[@type='text'])[1]")).sendKeys(Keys.ARROW_DOWN);
+		 Thread.sleep(2000);
+		 driver.findElement(By.xpath("(//*[@type='text'])[1]")).sendKeys(Keys.ENTER);
+		 Thread.sleep(2000);
+
+
+
+
+/* driver.findElement(By.id("react-select-3-input")).sendKeys("testing");*/
+		// Thread.sleep(3000);
+		 /*driver.findElement(By.xpath("//*[@class=' css-b62m3t-container']")).click();
+		 driver.findElement(By.xpath("//*[@class='timeSheetDropDown ']")).click();
+		 Thread.sleep(2000);
+		 WebElement from =driver.findElement(By.xpath("//*[@class=' css-1jqq78o-placeholder']"));
+		 Thread.sleep(2000);
+		 from.sendKeys("testing");
+		 Thread.sleep(2000);
+		 from.sendKeys(Keys.ARROW_DOWN);
+		 Thread.sleep(2000);
+		 from.sendKeys(Keys.ENTER);*/
+
+
+
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
+import java.util.List;
+ 
+public class DynamicDropdownExample {
+    public static void main(String[] args) {
+        // Set up WebDriver (Chrome in this case)
+        System.setProperty("webdriver.chrome.driver", "path/to/chromedriver");
+        WebDriver driver = new ChromeDriver();
+ 
+        // Open the target webpage
+        driver.get("https://example.com");
+ 
+        // Set up an explicit wait
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+ 
+        // Wait for the drop-down element to be clickable
+        WebElement dropdown = wait.until(ExpectedConditions.elementToBeClickable(By.id("dynamic_dropdown_id")));
+ 
+        // Click the drop-down to reveal options
+        dropdown.click();
+ 
+        // Wait for the options to become visible
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//ul[@class='dropdown-options']//li")));
+ 
+        // Locate all the available options
+        List<WebElement> options = driver.findElements(By.xpath("//ul[@class='dropdown-options']//li"));
+ 
+        // Iterate through the options and select the desired one
+        for (WebElement option : options) {
+            if (option.getText().equals("Option Text")) {
+                option.click();  // Click on the desired option
+                break;
+            }
+        }
+ 
+        // Close the browser
+        driver.quit();
+    }
+}
+
+
+
+
